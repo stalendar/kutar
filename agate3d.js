@@ -322,12 +322,27 @@
     syncUI(idx);
   };
 
+  function getResponsiveScale() {
+    const w = container.clientWidth || window.innerWidth;
+    if (w < 430) return { scale: 0.66, baseZ: 6.4 };
+    if (w < 640) return { scale: 0.74, baseZ: 6.0 };
+    if (w < 960) return { scale: 0.84, baseZ: 5.6 };
+    return { scale: 1.0, baseZ: 5.15 };
+  }
+
+  let responsive = getResponsiveScale();
+  gemGroup.scale.setScalar(responsive.scale);
+  backlightHalo.scale.set(5.2 * responsive.scale, 4.2 * responsive.scale, 1);
+
   function handleResize() {
     const w = Math.max(1, container.clientWidth);
     const h = Math.max(1, container.clientHeight);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
+    responsive = getResponsiveScale();
+    gemGroup.scale.setScalar(responsive.scale);
+    backlightHalo.scale.set(5.2 * responsive.scale, 4.2 * responsive.scale, 1);
   }
   window.addEventListener("resize", handleResize);
 
@@ -349,7 +364,7 @@
     gemGroup.position.y = Math.sin(t * 0.75) * 0.07;
 
     // Camera subtle breathing / scroll zoom
-    const targetZ = 5.15 - Math.sin(scrollProgress * Math.PI) * 0.85;
+    const targetZ = responsive.baseZ - Math.sin(scrollProgress * Math.PI) * (responsive.scale * 0.75);
     camera.position.z += (targetZ - camera.position.z) * 0.05;
 
     // Determine target color: EVERY HALF/FULL ROTATION cycles Red -> Green -> Purple!
