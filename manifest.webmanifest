@@ -1,0 +1,27 @@
+{
+  "name": "کوتار شاپ",
+  "short_name": "کوتار شاپ",
+  "description": "فروشگاه سنگ‌های طبیعی، ژئودهای آمیتیست و گردنبندهای دست‌ساز آغوش",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "fa",
+  "background_color": "#05030b",
+  "theme_color": "#05030b",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
