@@ -324,9 +324,9 @@
 
   function getResponsiveScale() {
     const w = container.clientWidth || window.innerWidth;
-    if (w < 430) return { scale: 0.66, baseZ: 6.4 };
-    if (w < 640) return { scale: 0.74, baseZ: 6.0 };
-    if (w < 960) return { scale: 0.84, baseZ: 5.6 };
+    if (w < 430) return { scale: 0.54, baseZ: 7.1 };
+    if (w < 640) return { scale: 0.62, baseZ: 6.6 };
+    if (w < 960) return { scale: 0.78, baseZ: 5.8 };
     return { scale: 1.0, baseZ: 5.15 };
   }
 
